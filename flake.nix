@@ -67,7 +67,11 @@
               ++ pkgs.lib.optionals (features != [])
                 [ "--features" (pkgs.lib.concatStringsSep "," features) ];
             doCheck = false;
-            buildInputs = [ pkgs.stdenv.cc.cc ];
+            # Use patched nixpkgs SQLite while Matrix pins the older bundled copy.
+            dontCargoUseSystemLibs = true;
+            env.LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
+            nativeBuildInputs = [ pkgs.pkg-config ];
+            buildInputs = [ pkgs.stdenv.cc.cc pkgs.sqlite ];
           };
         # >>> end generated:flake-packages <<<
       in {

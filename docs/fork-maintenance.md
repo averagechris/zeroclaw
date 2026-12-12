@@ -31,3 +31,39 @@ excluding every intervening upstream change.
 
 Keep fork-specific maintenance notes here and keep upstream project guidance
 in its existing documentation.
+
+## Dependency pass, 2026-12-12
+
+This pass covers dependency maintenance only. **The full review watermark
+above has not moved.** Of the 836 commits in `726a86df..db9faf1e` (through
+`db9faf1ef0b589152c621a2002e50842cd83f73c`), the selection was limited to
+dependency and Nix subjects. The October security follow-ups remain open.
+Do not treat the upstream 0.9.1 release, channel retirements, new runtime
+contracts, or operator-facing changes as reviewed ports to this 0.8.5 fork.
+
+- Adapted `7696bbd292` and `c66542445a` for ZIP 9. The fork only needs the
+  plugin registry's fallible filename access; its updater uses `extract`.
+  Kept path checks and extraction limits. Adopted `b6bad4d41e` for both
+  optional probe consumers to remove the old ruzstd dependency.
+- Applied the patched Wasmtime 48 family (`82a5fa1f85`), lettre floor
+  (`9f5c882564`), exact base64 duplicate exception (`3773cae2d7`), and
+  Ruma, TLS, QUIC, serialization and related fixes against this lockfile.
+  Rustls stays at upstream's patched 0.23.46 because 0.23.49 deprecates
+  the fork's provider and builder APIs. No new advisory ignores.
+- Adopted the happy-dom 21 test dependency (`535f0844d7`) and compatible
+  dashboard fixes. Typography pins postcss-selector-parser 6.0.10, so
+  override only its parser to the patched 6.1 line rather than downgrading
+  typography. Remove the override once its dependency allows 6.1.5 or newer.
+- Excluded `8771a0f5eb`: the fork has no Git sources in Cargo.lock and no
+  output hashes to refresh. Excluded blanket lock replacements and upstream
+  CI exceptions: the feature graph differs, including retained MQTT support.
+
+Three RustSec findings still need dependency migrations. Matrix SDK SQLite
+0.19.1 requires rusqlite 0.40.2, which keeps bundled libsqlite3-sys below
+0.39 (RUSTSEC-2026-0459). The Nix packages use pkg-config to link nixpkgs
+SQLite 3.54.0 instead. Keep SQLite at 3.54.0 or newer when overriding nixpkgs.
+Plain Cargo builds still bundle the older SQLite. Upgrade these crates together.
+Optional browser-native uses webdriver 0.54's cookie 0.16 (RUSTSEC-2026-0594);
+optional MQTT uses rumqttc 0.25.1's rustls-webpki 0.102 (RUSTSEC-2026-0382).
+Neither optional dependency is in the default Nix package. Recheck those
+constraints when their parent crates release compatible updates.
