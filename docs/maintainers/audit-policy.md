@@ -11,7 +11,20 @@ no-longer-needed ignore.
 
 ---
 
-## Two tools, two lockfiles
+## December 2026 fork update
+
+Matrix SDK 0.20 removes anymap2. The MQTT client migration removes webpki
+0.102 and its four audit exceptions. The remaining webdriver exception
+(`RUSTSEC-2026-0594`) is about features, not severity: CI requires cookie
+0.16.2 to have no enabled features, so `PrivateJar` is absent. Remove the
+check and exception together after [the dependency changes](https://github.com/jonhoo/fantoccini/issues/334).
+
+Three unmaintained notices have no patched release. Follow upstream's
+[chrono and chrono-tz migration](https://github.com/zeroclaw-labs/zeroclaw/issues/12505)
+and [async-imap's pin-utils dependency](https://github.com/zeroclaw-labs/zeroclaw/issues/12252).
+Remove each matching entry from both tools when its dependency leaves the graph.
+
+## Two tools, one lockfile
 
 `cargo audit` and `cargo deny check advisories` look at the same
 `Cargo.lock` but differ in scope:
@@ -139,9 +152,6 @@ dropped from `Cargo.lock` entirely, e.g. via `cargo update` or a
 dependency bump, or every locked version of it is patched/unaffected
 per the advisory):
 
-- **`rustls-webpki` (4 entries, `RUSTSEC-2026-0049`, `-0098`, `-0099`,
-  `-0104`)**: 0.102.x copy is in `Cargo.lock` but not in the resolved
-  dependency graph. `cargo deny` does not flag it; `cargo audit` does.
 - **GTK3 stack (11 entries, `RUSTSEC-2024-0411..-0420`, `-0429`)**:
   `gdk`/`gtk`/`atk`-family gtk-rs bindings and `glib`. Present in
   `Cargo.lock` — `zeroclaw-desktop` (Tauri) was removed in PR #8544
@@ -210,8 +220,7 @@ unaffected by the advisory):
   not because the crate left `Cargo.lock`. Remaining deny+audit live
   ignores: `rustls-pemfile`, `proc-macro-error2`, `bitmaps`, and
   `imbl-sized-chunks` (the one real-CVE entry, tracked in #9899 rather
-  than here). Remaining audit-only ignores: `rustls-webpki` (4) plus the
-  19 lockfile-stale entries above.
+  than here). See the fork update above for subsequent changes.
 - **#9899**: *Remove the `matrix-sdk -> imbl` advisory waivers.* Owns
   `RUSTSEC-2026-0247` (`bitmaps`) and `RUSTSEC-2026-0292`
   (`imbl-sized-chunks`), plus acceptance of the visible

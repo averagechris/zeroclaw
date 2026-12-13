@@ -87,11 +87,9 @@ pub fn render_zone(root: &Path) -> anyhow::Result<String> {
         "                [ \"--features\" (pkgs.lib.concatStringsSep \",\" features) ];"
             .to_string(),
         "            doCheck = false;".to_string(),
-        "            # Use patched nixpkgs SQLite while Matrix pins the older bundled copy.".to_string(),
+        "            # Build the locked AWS-LC and SQLite sources on all platforms.".to_string(),
         "            dontCargoUseSystemLibs = true;".to_string(),
-        "            env.LIBSQLITE3_SYS_USE_PKG_CONFIG = \"1\";".to_string(),
-        "            nativeBuildInputs = [ pkgs.pkg-config ];".to_string(),
-        "            buildInputs = [ pkgs.stdenv.cc.cc pkgs.sqlite ];".to_string(),
+        "            buildInputs = [ pkgs.stdenv.cc.cc ];".to_string(),
         "          };".to_string(),
     ];
     let body = lines.join("\n");

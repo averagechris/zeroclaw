@@ -67,11 +67,9 @@
               ++ pkgs.lib.optionals (features != [])
                 [ "--features" (pkgs.lib.concatStringsSep "," features) ];
             doCheck = false;
-            # Use patched nixpkgs SQLite while Matrix pins the older bundled copy.
+            # Build the locked AWS-LC and SQLite sources on all platforms.
             dontCargoUseSystemLibs = true;
-            env.LIBSQLITE3_SYS_USE_PKG_CONFIG = "1";
-            nativeBuildInputs = [ pkgs.pkg-config ];
-            buildInputs = [ pkgs.stdenv.cc.cc pkgs.sqlite ];
+            buildInputs = [ pkgs.stdenv.cc.cc ];
           };
         # >>> end generated:flake-packages <<<
       in {

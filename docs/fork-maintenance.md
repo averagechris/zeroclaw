@@ -58,12 +58,15 @@ contracts, or operator-facing changes as reviewed ports to this 0.8.5 fork.
   output hashes to refresh. Excluded blanket lock replacements and upstream
   CI exceptions: the feature graph differs, including retained MQTT support.
 
-Three RustSec findings still need dependency migrations. Matrix SDK SQLite
-0.19.1 requires rusqlite 0.40.2, which keeps bundled libsqlite3-sys below
-0.39 (RUSTSEC-2026-0459). The Nix packages use pkg-config to link nixpkgs
-SQLite 3.54.0 instead. Keep SQLite at 3.54.0 or newer when overriding nixpkgs.
-Plain Cargo builds still bundle the older SQLite. Upgrade these crates together.
-Optional browser-native uses webdriver 0.54's cookie 0.16 (RUSTSEC-2026-0594);
-optional MQTT uses rumqttc 0.25.1's rustls-webpki 0.102 (RUSTSEC-2026-0382).
-Neither optional dependency is in the default Nix package. Recheck those
-constraints when their parent crates release compatible updates.
+The follow-up moves Matrix SDK to 0.20 and rusqlite to 0.41.1 together.
+Cargo and Nix now both bundle SQLite 3.54.1. Matrix also drops anymap2.
+Ported the MQTT client migration from `ece3b744e650` without the unrelated
+SOP driver changes. The optional listener keeps MQTT 3.1.1 and Rustls while
+`rumqttc-v4-next` 0.34 removes the last webpki 0.102 dependency.
+
+The webdriver exception follows `99138fb91ea3`: cookie 0.16.2 is locked but
+its affected private-cookie code is not compiled. The security job checks
+that the crate remains featureless even with every workspace feature enabled.
+Remove that check and the matching audit entry when [webdriver updates](https://github.com/jonhoo/fantoccini/issues/334).
+The [audit policy](maintainers/audit-policy.md) tracks the remaining
+maintenance notices separately from vulnerability fixes.
