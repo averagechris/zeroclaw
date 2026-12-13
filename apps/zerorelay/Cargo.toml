@@ -35,7 +35,7 @@ futures-util = { version = "0.3", default-features = false, features = ["sink", 
 # Ed25519 admission handshake + nonce RNG + pubkey fingerprinting. ring is already
 # in the tree as rustls' crypto provider, so this adds no new transitive root.
 ring = "0.17"
-base64 = "0.22"
+base64 = "0.23"
 sha2 = "0.10"
 hex = "0.4"
 # Self-provision the relay's own outer TLS cert (CA + server leaf, SANs, perms) on

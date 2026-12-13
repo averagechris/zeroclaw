@@ -99,7 +99,13 @@ impl FilesystemChannel {
             RecursiveMode::NonRecursive
         };
         for path in &config.paths {
-            watcher.watch(Path::new(path), mode)?;
+            // notify 9 echoes the registered root. Keep the absolute event paths
+            // used by existing globs and SOP triggers, including FSEvents aliases.
+            #[cfg(target_os = "macos")]
+            let root = std::fs::canonicalize(path)?;
+            #[cfg(not(target_os = "macos"))]
+            let root = std::path::absolute(path)?;
+            watcher.watch(&root, mode)?;
             ::zeroclaw_log::record!(
                 INFO,
                 ::zeroclaw_log::Event::new(module_path!(), ::zeroclaw_log::Action::Note)

@@ -434,7 +434,7 @@ rcgen = "0.13"
 proc-macro2 = { version = "1", features = ["span-locations"] }
 syn = { version = "2", features = ["full", "visit"] }
 # test-only: moved out of [dependencies] — no `src/` usage
-base64 = "0.22"
+base64 = "0.23"
 hmac = "0.12"
 parking_lot = "0.12"
 regex = "1.10"

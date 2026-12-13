@@ -20,7 +20,7 @@ zeroclaw-api.workspace = true
 anyhow = "1.0"
 clap = { version = "4.5", features = ["derive"] }
 tempfile = "3"
-similar = { version = "2", default-features = false, features = ["text"] }
+similar = { version = "3", default-features = false, features = ["text"] }
 inkjet = { version = "0.11", default-features = false, features = [
     "language-rust", "language-python", "language-javascript", "language-typescript",
     "language-json", "language-toml", "language-yaml", "language-go", "language-c",
@@ -49,7 +49,7 @@ hex = "0.4"
 # Public roots for the outer-mTLS variant when a client also presents an outer
 # cert against a public-CA relay (the plain default still uses tungstenite's
 # built-in roots with no client cert).
-webpki-roots = "0.26"
+webpki-roots = "1.0.12"
 tokio-rustls = { version = "0.26.4", default-features = false, features = ["logging", "tls12", "ring"] }
 # Client-side enrollment uses local P-256 CSR generation and relay wire helpers
 # so zerocode remains an RPC-only surface and does not link zeroclaw-* crates.
@@ -62,7 +62,7 @@ pulldown-cmark = { version = "0.13", default-features = false }
 mime_guess = "2"
 shellexpand = "3.1"
 directories = { workspace = true }
-fluent = "0.16"
+fluent = "0.17"
 unic-langid = "0.9"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 url = "2.5"
