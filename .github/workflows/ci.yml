@@ -946,6 +946,10 @@ jobs:
             | tar zxf - -C ~/.cargo/bin --strip-components=1
       - name: Validate scoped lru advisory exception
         run: python3 scripts/ci/lru_advisory_scope_test.py
+      - name: Keep the webdriver cookie exception featureless (RUSTSEC-2026-0594)
+        run: |
+          features=$(cargo tree --locked --workspace --all-features --target all -i cookie@0.16.2 --depth 0 -f '{p} features={f}')
+          test "$features" = 'cookie v0.16.2 features='
       - name: Check licenses, sources, and advisories
         run: cargo deny check
       - name: Lockfile integrity

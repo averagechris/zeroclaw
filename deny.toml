@@ -14,11 +14,9 @@ ignore = [
     # rustls-pemfile -- unmaintained, functionality moved to rustls-pki-types;
     # transitive dep, upstream migration tracked
     { id = "RUSTSEC-2025-0134", reason = "rustls-pemfile unmaintained; transitive dep awaiting upstream migration to rustls-pki-types" },
-    # anymap2 -- informational unmaintained advisory with no patched version;
-    # Matrix SDK 0.19.1 still depends on it. RustSec recommends anymap3, but
-    # replacing Matrix SDK's internal type map requires an upstream release.
-    # Remove when matrix-sdk migrates; see https://github.com/rustsec/advisory-db/issues/3300#issuecomment-5939722190.
-    { id = "RUSTSEC-2026-0319", reason = "informational unmaintained anymap2; no patched version; required transitively by matrix-sdk 0.19.1; remove after upstream migration (https://github.com/rustsec/advisory-db/issues/3300#issuecomment-5939722190)" },
+    { id = "RUSTSEC-2026-0441", reason = "pin-utils unmaintained; remove when async-imap migrates (zeroclaw-labs/zeroclaw#12252)" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; pending workspace and transitive migration (zeroclaw-labs/zeroclaw#12505)" },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained; pending runtime migration (zeroclaw-labs/zeroclaw#12505)" },
 ]
 
 [licenses]
@@ -63,6 +61,11 @@ deny = [
 [[bans.skip]]
 name = "async-channel"
 version = "=1.9.0"
+
+[[bans.skip]]
+name = "base64"
+version = "=0.22.1"
+reason = "Patched lettre uses 0.23; remove this duplicate exception when async-imap and HTTP consumers migrate from 0.22"
 
 [[bans.skip]]
 name = "bitflags"
@@ -133,6 +136,11 @@ name = "mio"
 version = "=0.8.11"
 
 [[bans.skip]]
+name = "nix"
+version = "=0.30.1"
+reason = "zip 9 requires nix 0.31; zeroclaw-providers and process-wrap 9 still require 0.30"
+
+[[bans.skip]]
 name = "nom"
 version = "=7.1.3"
 
@@ -159,14 +167,6 @@ version = "=1.1.0"
 [[bans.skip]]
 name = "self_cell"
 version = "=0.10.3"
-
-[[bans.skip]]
-name = "strum"
-version = "=0.27.2"
-
-[[bans.skip]]
-name = "strum_macros"
-version = "=0.27.2"
 
 [[bans.skip]]
 name = "syn"

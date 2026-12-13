@@ -87,6 +87,8 @@ pub fn render_zone(root: &Path) -> anyhow::Result<String> {
         "                [ \"--features\" (pkgs.lib.concatStringsSep \",\" features) ];"
             .to_string(),
         "            doCheck = false;".to_string(),
+        "            # Build the locked AWS-LC and SQLite sources on all platforms.".to_string(),
+        "            dontCargoUseSystemLibs = true;".to_string(),
         "            buildInputs = [ pkgs.stdenv.cc.cc ];".to_string(),
         "          };".to_string(),
     ];

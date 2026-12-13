@@ -5,7 +5,7 @@
 use std::sync::{Arc, Mutex};
 
 use anyhow::Result;
-use rumqttc::{AsyncClient, Event, MqttOptions, Packet, QoS, Transport};
+use rumqttc::{AsyncClient, Broker, Event, MqttOptions, Packet, QoS, Transport};
 
 use zeroclaw_config::schema::MqttConfig;
 use zeroclaw_runtime::sop::audit::SopAuditLogger;
@@ -25,18 +25,20 @@ pub async fn run_mqtt_sop_listener(
 
     let mut mqtt_options = MqttOptions::new(
         &config.client_id,
-        broker_host(&config.broker_url),
-        broker_port(&config.broker_url),
+        Broker::tcp(
+            broker_host(&config.broker_url),
+            broker_port(&config.broker_url),
+        ),
     );
-    mqtt_options.set_keep_alive(std::time::Duration::from_secs(config.keep_alive_secs));
+    mqtt_options.set_keep_alive(u16::try_from(config.keep_alive_secs)?);
 
     if let (Some(user), Some(pass)) = (&config.username, &config.password) {
-        mqtt_options.set_credentials(user, pass);
+        mqtt_options.set_credentials(user.as_str(), pass.clone());
     }
 
     // Configure TLS transport when mqtts:// scheme is used
     if config.use_tls {
-        mqtt_options.set_transport(Transport::tls_with_default_config());
+        mqtt_options.set_transport(Transport::try_tls_with_default_config()?);
         ::zeroclaw_log::record!(
             INFO,
             ::zeroclaw_log::Event::new(module_path!(), ::zeroclaw_log::Action::Note),
@@ -44,7 +46,9 @@ pub async fn run_mqtt_sop_listener(
         );
     }
 
-    let (client, mut eventloop) = AsyncClient::new(mqtt_options, 64);
+    let (client, mut eventloop) = AsyncClient::builder(mqtt_options)
+        .capacity(64)
+        .try_build()?;
 
     let qos = match config.qos {
         0 => QoS::AtMostOnce,
@@ -72,7 +76,7 @@ pub async fn run_mqtt_sop_listener(
                 SopIngress::new(Some(&engine), Some(audit.as_ref()))
                     .dispatch(
                         SopTriggerSource::Mqtt,
-                        Some(&msg.topic),
+                        Some(std::str::from_utf8(&msg.topic)?),
                         Some(&payload_raw),
                         None,
                         None,
@@ -262,11 +266,15 @@ mod tests {
         assert!(err.to_string().contains("mqtts://"));
     }
 
-    #[test]
-    fn mqtt_tls_flag_accepts_mqtts_with_use_tls() {
+    #[tokio::test]
+    async fn mqtts_starts_with_a_tls_handshake_not_a_plaintext_connect() {
+        use tokio::io::AsyncReadExt;
+        use tokio::time::{Duration, timeout};
+
+        let broker = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let config = MqttConfig {
             enabled: true,
-            broker_url: "mqtts://localhost:8883".into(),
+            broker_url: format!("mqtts://{}", broker.local_addr().unwrap()),
             client_id: "zeroclaw".into(),
             topics: vec!["test".into()],
             qos: 1,
@@ -276,7 +284,23 @@ mod tests {
             keep_alive_secs: 30,
             excluded_tools: vec![],
         };
-        assert!(config.validate().is_ok());
+        let engine = Arc::new(Mutex::new(SopEngine::new(Default::default())));
+        let audit = Arc::new(SopAuditLogger::new(Arc::new(
+            zeroclaw_memory::NoneMemory::new("mqtt-test"),
+        )));
+        timeout(Duration::from_secs(10), async {
+            tokio::select! {
+                result = run_mqtt_sop_listener(&config, engine, audit) => {
+                    panic!("listener exited before TLS handshake: {result:?}");
+                }
+                header = async {
+                    let (mut stream, _) = broker.accept().await.unwrap();
+                    stream.read_u16().await.unwrap()
+                } => assert_eq!(header, 0x1603, "expected a TLS handshake record"),
+            }
+        })
+        .await
+        .expect("MQTT listener did not initiate TLS");
     }
 
     #[test]

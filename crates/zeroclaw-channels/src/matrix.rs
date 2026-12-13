@@ -9300,7 +9300,9 @@ mod tests {
                         "body": last_text
                     }
                 })))
-                .expect(1)
+                // Matrix SDK 0.20 can reuse the synced event instead of fetching it.
+                // The failed edit and final send below must still happen exactly once.
+                .expect(0..=1)
                 .mount(&server)
                 .await;
 

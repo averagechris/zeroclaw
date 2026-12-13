@@ -67,6 +67,8 @@
               ++ pkgs.lib.optionals (features != [])
                 [ "--features" (pkgs.lib.concatStringsSep "," features) ];
             doCheck = false;
+            # Build the locked AWS-LC and SQLite sources on all platforms.
+            dontCargoUseSystemLibs = true;
             buildInputs = [ pkgs.stdenv.cc.cc ];
           };
         # >>> end generated:flake-packages <<<

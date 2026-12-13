@@ -21,7 +21,7 @@ zeroclaw-tool-call-parser.workspace = true
 zeroclaw-tools.workspace = true
 anyhow = "1.0"
 lru = "0.18.2"
-rumqttc = { version = "0.25", optional = true }
+rumqttc = { package = "rumqttc-v4-next", version = "0.34", optional = true }
 notify = { version = "6", optional = true }
 glob = { version = "0.3", optional = true }
 lapin = { version = "2", optional = true, default-features = false, features = [
@@ -62,14 +62,14 @@ image = { version = "0.25", default-features = false, features = [
   "png",
   "webp",
 ], optional = true }
-lettre = { version = "0.11.22", default-features = false, features = [
+lettre = { version = "0.11.26", default-features = false, features = [
   "builder",
   "rustls-tls",
   "smtp-transport",
 ], optional = true }
 pulldown-cmark = "0.13"
 mail-parser = { version = "0.11.2", optional = true }
-matrix-sdk = { version = "0.19", optional = true, default-features = false, features = [
+matrix-sdk = { version = "0.20", optional = true, default-features = false, features = [
   "e2e-encryption",
   "markdown",
   "rustls-aws-lc-rs",
@@ -93,7 +93,7 @@ reqwest = { version = "0.12", default-features = false, features = [
   "rustls-tls-webpki-roots-no-provider",
   "stream",
 ] }
-rusqlite = { version = "0.40.2", optional = true, features = ["bundled", "fallible_uint"] }
+rusqlite = { version = "0.41.1", optional = true, features = ["bundled", "fallible_uint"] }
 rustls = { version = "0.23", default-features = false, features = [
   "logging",
   "ring",
@@ -303,16 +303,16 @@ image = { version = "0.25", default-features = false, features = [
   "png",
   "webp",
 ] }
-matrix-sdk = { version = "0.19", default-features = false, features = [
+matrix-sdk = { version = "0.20", default-features = false, features = [
   "testing",
   "e2e-encryption",
   "markdown",
   "rustls-aws-lc-rs",
   "sqlite",
 ] }
-matrix-sdk-base = { version = "0.19", default-features = false, features = ["e2e-encryption"] }
-matrix-sdk-test = "0.19"
-rusqlite = { version = "0.40.2", features = ["bundled", "fallible_uint"] }
+matrix-sdk-base = { version = "0.20", default-features = false, features = ["e2e-encryption"] }
+matrix-sdk-test = "0.20"
+rusqlite = { version = "0.41.1", features = ["bundled", "fallible_uint"] }
 toml = "1.0"
 wiremock = "0.6"
 # `test-util` is what `#[tokio::test(start_paused = true)]` needs, so a
