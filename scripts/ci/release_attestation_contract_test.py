@@ -153,7 +153,7 @@ class ReleaseAttestationContractTest(unittest.TestCase):
     def test_cosign_remains_for_ghcr_images_only(self) -> None:
         self.assertRegex(
             self.docker,
-            r"sigstore/cosign-installer@[0-9a-f]{40} # v3\.8\.1",
+            r"sigstore/cosign-installer@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+cosign-release: v2\.\d+\.\d+\b",
         )
         self.assertEqual(self.docker.count("cosign sign --yes"), 2)
         self.assertNotIn("cosign", self.publish)
