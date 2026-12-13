@@ -40,7 +40,7 @@ tokio-rustls = { version = "0.26.4", default-features = false, features = ["logg
 mime_guess = "2"
 
 # Base64 encoding for binary file content in agent workspace `read` responses.
-base64 = "0.22"
+base64 = "0.23"
 include_dir = { version = "0.7", optional = true }
 
 # Schemars JSON Schema generation for OPTIONS responses; matches the version

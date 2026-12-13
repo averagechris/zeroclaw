@@ -2667,7 +2667,7 @@ async fn run_quickstart_cli(
                     .default(false)
                     .interact_opt()?;
                 if let Some(true) = edit
-                    && let Some(edited) = Editor::new().edit(&system_prompt)?
+                    && let Some(edited) = Editor::default().edit(&system_prompt)?
                 {
                     system_prompt = edited;
                 }
@@ -2802,14 +2802,14 @@ async fn run_quickstart_cli(
                                 .get(filename)
                                 .cloned()
                                 .unwrap_or_else(|| staged.clone());
-                            if let Some(edited) = Editor::new().edit(&seed)?
+                            if let Some(edited) = Editor::default().edit(&seed)?
                                 && !edited.trim().is_empty()
                             {
                                 personality_results.insert(filename.to_string(), edited);
                             }
                         }
                         PersonalityAction::StartFromScratch => {
-                            if let Some(edited) = Editor::new().edit(&staged)?
+                            if let Some(edited) = Editor::default().edit(&staged)?
                                 && !edited.trim().is_empty()
                             {
                                 personality_results.insert(filename.to_string(), edited);
@@ -7971,7 +7971,7 @@ Add pricing to the active provider profile or supply a catalog entry."
                             })
                             .unwrap_or_default();
                         let editor_content = current_items.join("\n");
-                        let edited = dialoguer::Editor::new()
+                        let edited = dialoguer::Editor::default()
                             .edit(&editor_content)?
                             .unwrap_or(editor_content);
                         let val = edited

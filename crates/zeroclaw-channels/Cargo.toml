@@ -20,9 +20,9 @@ zeroclaw-runtime.workspace = true
 zeroclaw-tool-call-parser.workspace = true
 zeroclaw-tools.workspace = true
 anyhow = "1.0"
-lru = "0.18.2"
+lru = "0.19"
 rumqttc = { package = "rumqttc-v4-next", version = "0.34", optional = true }
-notify = { version = "6", optional = true }
+notify = { version = "9", optional = true }
 glob = { version = "0.3", optional = true }
 lapin = { version = "2", optional = true, default-features = false, features = [
   "rustls",
@@ -40,11 +40,11 @@ axum = { version = "0.8", default-features = false, features = [
   "tokio",
   "ws",
 ], optional = true }
-async-imap = { version = "0.11", features = [
+async-imap = { version = "0.12", features = [
   "runtime-tokio",
 ], default-features = false, optional = true }
 async-trait = "0.1"
-base64 = "0.22"
+base64 = "0.23"
 chrono = { version = "0.4", default-features = false, features = [
   "clock",
   "serde",
@@ -130,9 +130,9 @@ urlencoding = "2.1"
 url = "2.5"
 uuid = { version = "1.22", default-features = false, features = ["std", "v4"] }
 hex = "0.4"
-nanohtml2text = "0.2"
+nanohtml2text = "0.3"
 rand = "0.10"
-webpki-roots = { version = "1.0.6", optional = true }
+webpki-roots = { version = "1.0.12", optional = true }
 
 # WhatsApp Web (optional). Registry releases from oxidezap/whatsapp-rust.
 # Moving from the old fork pin to 0.7.0 includes the upstream protobuf-codegen
@@ -148,7 +148,7 @@ waproto = { version = "0.7.0", optional = true, default-features = false }
 cpal = { version = "0.18.1", optional = true }
 whatsapp-rust-ureq-http-client = { version = "0.7.0", optional = true }
 whatsapp-rust-tokio-transport = { version = "0.7.0", optional = true, default-features = false }
-qrcode = { version = "0.14", optional = true }
+qrcode = { version = "0.15", optional = true }
 # `bytes` is required for the `Bytes` return types in wacore storage
 # traits (SignalStore::get_session / load_prekey). Feature-gated to
 # whatsapp-web alongside the rest of the WA Web stack.

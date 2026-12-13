@@ -14,6 +14,8 @@ Full field reference: [config reference](../reference/config.md#channels).
 
 ## Scoping what is watched
 
+Relative roots resolve against the listener's working directory. Globs and SOP triggers match absolute event paths. On macOS, FSEvents uses the canonical root, so `/tmp/inbox` appears as `/private/tmp/inbox`.
+
 `paths` lists the roots to watch; `recursive` controls whether subdirectories are included. `include` and `exclude` globs narrow which paths emit events, and `events` narrows by change kind. `debounce_ms` and `settle_ms` collapse bursts of rapid changes into a single settled event.
 
 ## Safety

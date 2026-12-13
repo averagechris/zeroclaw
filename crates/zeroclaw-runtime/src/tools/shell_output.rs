@@ -59,9 +59,9 @@ fn decode_shell_output_with_context(
         return encoding.decode(bytes).0.into_owned();
     }
 
-    let mut detector = chardetng::EncodingDetector::new();
+    let mut detector = chardetng::EncodingDetector::new(chardetng::Iso2022JpDetection::Allow);
     detector.feed(bytes, true);
-    let encoding = detector.guess(None, true);
+    let encoding = detector.guess(None, chardetng::Utf8Detection::Allow);
     let (text, _, had_errors) = encoding.decode(bytes);
 
     if had_errors && std::ptr::eq(encoding, encoding_rs::UTF_8) {
