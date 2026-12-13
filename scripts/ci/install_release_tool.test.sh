@@ -148,9 +148,14 @@ workflow_permissions="$({
   exit 1
 }
 
+for action in actions/checkout dtolnay/rust-toolchain; do
+  grep -Eq "uses: ${action}@[0-9a-f]{40}([[:space:]]|$)" <<<"$smoke_job" || {
+    echo "release-tool-smoke must pin $action by commit" >&2
+    exit 1
+  }
+done
+
 for expected in \
-  'uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2' \
-  'uses: dtolnay/rust-toolchain@631a55b12751854ce901bb631d5902ceb48146f7 # stable' \
   'runs-on: ${{ matrix.os }}' \
   'fail-fast: false' \
   'test "$RUNNER_ARCH" = "X64"' \
